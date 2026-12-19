@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* `dark:` utilities follow the .dark class set on <html> by the theme control. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /*
+   * Paleta semántica, tema claro "rosado" (propuesta de diseño de GPT-6.3-Astra).
+   * Rosa polvo, tarjetas porcelana, texto ciruela y acentos frambuesa; se conserva el
+   * amarillo y azul de Atlanta. Contraste WCAG: fg/canvas 13,97:1 · fg/surface 15,53:1 ·
+   * muted/canvas 5,67:1 · accent/surface 7,33:1 · on-accent/accent 7,57:1 ·
+   * on-hero/hero 12,18:1 · fg/map 11,95:1. Bordes de controles: fg/55 (3,69:1).
+   */
+  --color-canvas: #fcebf1;
+  --color-surface: #fffafc;
+  --color-fg: #32192b;
+  --color-muted: #765465;
+  --color-accent: #982952;
+  --color-on-accent: #ffffff;
+  --color-atlanta: #f2c230;
+  --color-on-atlanta: #13233f;
+  --color-hero: #501d38;
+  --color-on-hero: #fff1f6;
+  --color-map: #f4d7e1;
+  --color-street: #ffffff;
+  /* Franja decorativa con los colores del club, fija en ambos temas. */
+  --color-club-yellow: #f2c230;
+  --color-club-blue: #1f4f99;
+}
+
+/*
+ * Tema noche. Contraste: fg/canvas 14:1 · muted/surface 7,3:1 · accent/surface 7,5:1.
+ * html.dark le gana a :root sin importar el orden.
+ */
+html.dark {
+  /* Tema noche: sin cambios respecto de la versión anterior, con todos los tokens explícitos. */
+  --color-canvas: #0e1729;
+  --color-surface: #16233b;
+  --color-fg: #ece6d8;
+  --color-muted: #a8b0c0;
+  --color-accent: #8db4ff;
+  --color-on-accent: #0e1729;
+  --color-atlanta: #f2c230;
+  --color-on-atlanta: #13233f;
+  --color-hero: #0a1222;
+  --color-on-hero: #faf6ee;
+  --color-map: #1a2943;
+  --color-street: #2d3f61;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  ::selection {
+    background-color: var(--color-atlanta);
+    color: var(--color-on-atlanta);
+  }
+}
